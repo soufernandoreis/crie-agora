@@ -10,21 +10,15 @@
 
   <style>
     :root{
-      /* Fundo (amostrado da sua arte) */
-      --green-900: #06180A;  /* dominante escuro */
+      --green-900: #06180A;
       --green-800: #0A1B13;
       --green-700: #11281C;
-
-      /* Dourados (extraídos de áreas claras da arte) */
       --gold-500: #D8A933;
       --gold-400: #EFBE48;
-
-      /* Texto */
       --text-strong: #FFFFFF;
       --text-muted: #C8D2CB;
     }
 
-    /* Reset básico */
     *{ box-sizing: border-box; }
     html, body{ height:100%; }
     body{
@@ -48,7 +42,6 @@
       overflow: hidden;
     }
 
-    /* Vinheta suave nas bordas para a mesma profundidade da arte */
     .hero::after{
       content:"";
       position:absolute;
@@ -65,13 +58,6 @@
       width: 100%;
       animation: fadeIn 900ms ease-out forwards;
       opacity: 0;
-    }
-
-    .logo{
-      height: 56px;
-      margin-inline:auto;
-      margin-bottom: clamp(16px, 2.5vw, 28px);
-      display:block;
     }
 
     h1{
@@ -96,7 +82,6 @@
       line-height: 1.6;
     }
 
-    /* Contador grande */
     .countdown{
       margin: clamp(22px, 4.5vw, 36px) auto 0;
       display: flex;
@@ -170,7 +155,6 @@
       filter: saturate(1.05);
     }
 
-    /* Animations */
     @keyframes fadeIn{
       from{ opacity:0; transform: translateY(28px); }
       to{ opacity:1; transform: translateY(0); }
@@ -179,22 +163,16 @@
       0%,100%{ transform: scale(1); }
       50%{ transform: scale(1.03); }
     }
-
-    /* Acessibilidade/ajustes menores */
-    @media (max-width: 420px){
-      .time-box{ min-width: 84px; }
-    }
   </style>
 </head>
 
 <body>
   <header class="hero">
     <div class="wrap">
-      <!-- Substitua por seu logo -->
-      <img src="logo.png" alt="Verkauf Mídias" class="logo" />
 
       <h1>
-        Aprenda, na prática, a criar sites que <span class="highlight">vendem e geram resultados reais.</span>
+        APRENDA, NA PRÁTICA, A CRIAR SITES<br>
+        QUE <span class="highlight">VENDEM E GERAM RESULTADOS REAIS.</span>
       </h1>
 
       <p class="sub">
@@ -203,27 +181,13 @@
 
       <div class="badge">Promoção por tempo limitado</div>
 
-      <!-- Relógio destacado -->
       <div class="countdown" id="countdown">
-        <div class="time-box">
-          <span class="time-value" id="dd">00</span>
-          <span class="time-label">Dias</span>
-        </div>
-        <div class="time-box">
-          <span class="time-value" id="hh">00</span>
-          <span class="time-label">Horas</span>
-        </div>
-        <div class="time-box">
-          <span class="time-value" id="mm">00</span>
-          <span class="time-label">Min</span>
-        </div>
-        <div class="time-box">
-          <span class="time-value" id="ss">00</span>
-          <span class="time-label">Seg</span>
-        </div>
+        <div class="time-box"><span class="time-value" id="dd">00</span><span class="time-label">Dias</span></div>
+        <div class="time-box"><span class="time-value" id="hh">00</span><span class="time-label">Horas</span></div>
+        <div class="time-box"><span class="time-value" id="mm">00</span><span class="time-label">Min</span></div>
+        <div class="time-box"><span class="time-value" id="ss">00</span><span class="time-label">Seg</span></div>
       </div>
 
-      <!-- CTA para WhatsApp -->
       <a class="cta" href="https://wa.me/5562982331156" target="_blank" rel="noopener">
         FALAR NO WHATSAPP AGORA
       </a>
@@ -231,39 +195,25 @@
   </header>
 
   <script>
-    // Defina aqui a duração da sua promoção (ex.: 3 dias)
     const endTime = new Date(Date.now() + (3 * 24 * 60 * 60 * 1000)).getTime();
-
     const dd = document.getElementById('dd');
     const hh = document.getElementById('hh');
     const mm = document.getElementById('mm');
     const ss = document.getElementById('ss');
-
     const tick = () => {
       const now = new Date().getTime();
       const dist = endTime - now;
-
-      if (dist <= 0) {
-        dd.textContent = '00';
-        hh.textContent = '00';
-        mm.textContent = '00';
-        ss.textContent = '00';
-        return;
-      }
-
+      if (dist <= 0) { dd.textContent = hh.textContent = mm.textContent = ss.textContent = '00'; return; }
       const days = Math.floor(dist / (1000 * 60 * 60 * 24));
       const hours = Math.floor((dist / (1000 * 60 * 60)) % 24);
       const minutes = Math.floor((dist / (1000 * 60)) % 60);
       const seconds = Math.floor((dist / 1000) % 60);
-
       dd.textContent = String(days).padStart(2,'0');
       hh.textContent = String(hours).padStart(2,'0');
       mm.textContent = String(minutes).padStart(2,'0');
       ss.textContent = String(seconds).padStart(2,'0');
     };
-
-    tick();
-    setInterval(tick, 1000);
+    tick(); setInterval(tick, 1000);
   </script>
 </body>
 </html>
