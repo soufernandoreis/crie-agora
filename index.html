@@ -1,79 +1,269 @@
-<section class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-20 relative overflow-hidden"
-  style="background: linear-gradient(135deg, #0A1B13 0%, #11281C 40%, #000000 100%);">
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mentoria Black Friday — Verkauf Mídias</title>
 
-  <!-- Fade-in container -->
-  <div class="opacity-0 animate-fadeInUp space-y-6">
-    
-    <!-- Logo (opcional) -->
-    <div class="mb-6">
-      <img src="logo.png" alt="Verkauf Mídias" class="h-16 mx-auto">
-    </div>
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Título -->
-    <h1 class="text-3xl md:text-5xl font-bold text-[#F5F5F5] leading-tight max-w-3xl mx-auto">
-      Aprenda, na prática, a criar sites que 
-      <span class="text-[#C9A646]">vendem e geram resultados reais.</span>
-    </h1>
-
-    <!-- Subtítulo -->
-    <p class="text-lg md:text-xl text-[#B7B7B7] max-w-2xl mx-auto">
-      Participe da <span class="text-[#C9A646] font-semibold">mentoria Black Friday</span> com desconto especial e
-      acelere sua renda como profissional digital.
-    </p>
-
-    <!-- Contador de tempo -->
-    <div class="bg-[#13291E]/80 border border-[#C9A646] rounded-2xl mt-10 p-6 inline-block animate-pulseSlow backdrop-blur-sm shadow-lg">
-      <p class="text-[#C9A646] font-semibold mb-2 uppercase tracking-wide">Promoção por tempo limitado</p>
-      <div id="countdown" class="text-3xl font-bold text-[#F5F5F5]">00:00:00</div>
-    </div>
-
-    <!-- Botão principal -->
-    <a href="#inscricao" 
-       class="mt-10 inline-block bg-[#C9A646] text-[#0A1B13] font-bold py-4 px-10 rounded-xl text-lg hover:bg-[#d8b45a] transition-all duration-300 hover:scale-105 shadow-md">
-       GARANTIR MINHA VAGA AGORA
-    </a>
-  </div>
-
-  <!-- Animações personalizadas -->
   <style>
-    @keyframes fadeInUp {
-      0% { opacity: 0; transform: translateY(40px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fadeInUp {
-      animation: fadeInUp 1.2s ease-out forwards;
+    :root{
+      /* Fundo (amostrado da sua arte) */
+      --green-900: #06180A;  /* dominante escuro */
+      --green-800: #0A1B13;
+      --green-700: #11281C;
+
+      /* Dourados (extraídos de áreas claras da arte) */
+      --gold-500: #D8A933;
+      --gold-400: #EFBE48;
+
+      /* Texto */
+      --text-strong: #FFFFFF;
+      --text-muted: #C8D2CB;
     }
 
-    @keyframes pulseSlow {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(201, 166, 70, 0.2); }
-      50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(201, 166, 70, 0.5); }
+    /* Reset básico */
+    *{ box-sizing: border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text-strong);
+      background: radial-gradient(60% 60% at 50% 40%, rgba(17,40,28,0.55) 0%, rgba(6,24,10,0.9) 60%, #000 100%),
+                  linear-gradient(140deg, var(--green-900) 0%, var(--green-700) 45%, #000 100%);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    .animate-pulseSlow {
-      animation: pulseSlow 2.5s ease-in-out infinite;
+
+    .hero{
+      min-height:100dvh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding: clamp(24px, 5vw, 64px) 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Vinheta suave nas bordas para a mesma profundidade da arte */
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-10%;
+      pointer-events:none;
+      background:
+        radial-gradient(1200px 600px at 95% 95%, rgba(216,169,51,0.10), transparent 60%),
+        radial-gradient(900px 500px at 5% 10%, rgba(216,169,51,0.08), transparent 60%);
+      mix-blend-mode: screen;
+    }
+
+    .wrap{
+      max-width: 980px;
+      width: 100%;
+      animation: fadeIn 900ms ease-out forwards;
+      opacity: 0;
+    }
+
+    .logo{
+      height: 56px;
+      margin-inline:auto;
+      margin-bottom: clamp(16px, 2.5vw, 28px);
+      display:block;
+    }
+
+    h1{
+      font-family: Cinzel, serif;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+      font-size: clamp(28px, 4.2vw, 48px);
+      margin: 0 auto;
+      text-shadow: 0 2px 14px rgba(0,0,0,.35);
+      max-width: 900px;
+    }
+    h1 .highlight{
+      color: var(--gold-500);
+    }
+
+    .sub{
+      margin: clamp(14px, 2.2vw, 18px) auto 0;
+      color: var(--text-muted);
+      font-size: clamp(16px, 2.2vw, 20px);
+      max-width: 760px;
+      line-height: 1.6;
+    }
+
+    /* Contador grande */
+    .countdown{
+      margin: clamp(22px, 4.5vw, 36px) auto 0;
+      display: flex;
+      gap: clamp(10px, 2vw, 16px);
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      filter: drop-shadow(0 10px 24px rgba(0,0,0,.35));
+      animation: pulse 2500ms ease-in-out infinite;
+    }
+
+    .time-box{
+      background: rgba(17,40,28,0.75);
+      border: 1px solid rgba(216,169,51,0.6);
+      border-radius: 18px;
+      padding: clamp(12px, 2.5vw, 18px) clamp(14px, 3.2vw, 22px);
+      min-width: clamp(68px, 10vw, 120px);
+      backdrop-filter: blur(3px);
+    }
+
+    .time-value{
+      font-family: Cinzel, serif;
+      font-weight: 700;
+      font-size: clamp(32px, 7.5vw, 72px);
+      line-height: 1;
+      letter-spacing: 1px;
+      color: #FFF;
+      text-shadow: 0 3px 18px rgba(239,190,72,0.2);
+      display:block;
+    }
+
+    .time-label{
+      margin-top: 6px;
+      font-size: clamp(12px, 1.8vw, 14px);
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display:block;
+    }
+
+    .badge{
+      width: 100%;
+      margin-top: clamp(12px, 2vw, 14px);
+      color: var(--gold-400);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: clamp(12px, 1.8vw, 14px);
+    }
+
+    .cta{
+      display:inline-block;
+      margin-top: clamp(18px, 3.5vw, 28px);
+      padding: clamp(12px, 2.2vw, 16px) clamp(22px, 4.2vw, 36px);
+      border-radius: 14px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-decoration:none;
+      color:#0B120E;
+      background: linear-gradient(180deg, var(--gold-400), var(--gold-500));
+      box-shadow:
+        0 10px 22px rgba(239,190,72,0.22),
+        inset 0 1px 0 rgba(255,255,255,0.25);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .cta:hover{
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 14px 28px rgba(239,190,72,0.28),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      filter: saturate(1.05);
+    }
+
+    /* Animations */
+    @keyframes fadeIn{
+      from{ opacity:0; transform: translateY(28px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+    @keyframes pulse{
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.03); }
+    }
+
+    /* Acessibilidade/ajustes menores */
+    @media (max-width: 420px){
+      .time-box{ min-width: 84px; }
     }
   </style>
+</head>
 
-  <!-- Script do contador -->
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <!-- Substitua por seu logo -->
+      <img src="logo.png" alt="Verkauf Mídias" class="logo" />
+
+      <h1>
+        Aprenda, na prática, a criar sites que <span class="highlight">vendem e geram resultados reais.</span>
+      </h1>
+
+      <p class="sub">
+        Participe da <span style="color:var(--gold-500); font-weight:600;">mentoria Black Friday</span> com desconto especial e acelere sua renda como profissional digital.
+      </p>
+
+      <div class="badge">Promoção por tempo limitado</div>
+
+      <!-- Relógio destacado -->
+      <div class="countdown" id="countdown">
+        <div class="time-box">
+          <span class="time-value" id="dd">00</span>
+          <span class="time-label">Dias</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="hh">00</span>
+          <span class="time-label">Horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="mm">00</span>
+          <span class="time-label">Min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="ss">00</span>
+          <span class="time-label">Seg</span>
+        </div>
+      </div>
+
+      <!-- CTA para WhatsApp -->
+      <a class="cta" href="https://wa.me/5562982331156" target="_blank" rel="noopener">
+        FALAR NO WHATSAPP AGORA
+      </a>
+    </div>
+  </header>
+
   <script>
-    // Define o tempo final (48h)
-    const endTime = new Date(Date.now() + 48 * 60 * 60 * 1000).getTime();
+    // Defina aqui a duração da sua promoção (ex.: 3 dias)
+    const endTime = new Date(Date.now() + (3 * 24 * 60 * 60 * 1000)).getTime();
 
-    const timer = setInterval(() => {
+    const dd = document.getElementById('dd');
+    const hh = document.getElementById('hh');
+    const mm = document.getElementById('mm');
+    const ss = document.getElementById('ss');
+
+    const tick = () => {
       const now = new Date().getTime();
-      const distance = endTime - now;
+      const dist = endTime - now;
 
-      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((distance / (1000 * 60)) % 60);
-      const seconds = Math.floor((distance / 1000) % 60);
-
-      document.getElementById("countdown").innerHTML =
-        `${hours.toString().padStart(2, '0')}:${minutes
-          .toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-
-      if (distance < 0) {
-        clearInterval(timer);
-        document.getElementById("countdown").innerHTML = "ENCERRADO";
+      if (dist <= 0) {
+        dd.textContent = '00';
+        hh.textContent = '00';
+        mm.textContent = '00';
+        ss.textContent = '00';
+        return;
       }
-    }, 1000);
+
+      const days = Math.floor(dist / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((dist / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((dist / (1000 * 60)) % 60);
+      const seconds = Math.floor((dist / 1000) % 60);
+
+      dd.textContent = String(days).padStart(2,'0');
+      hh.textContent = String(hours).padStart(2,'0');
+      mm.textContent = String(minutes).padStart(2,'0');
+      ss.textContent = String(seconds).padStart(2,'0');
+    };
+
+    tick();
+    setInterval(tick, 1000);
   </script>
-</section>
+</body>
+</html>
