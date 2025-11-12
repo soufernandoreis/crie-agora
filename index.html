@@ -1,0 +1,79 @@
+<section class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-20 relative overflow-hidden"
+  style="background: linear-gradient(135deg, #0A1B13 0%, #11281C 40%, #000000 100%);">
+
+  <!-- Fade-in container -->
+  <div class="opacity-0 animate-fadeInUp space-y-6">
+    
+    <!-- Logo (opcional) -->
+    <div class="mb-6">
+      <img src="logo.png" alt="Verkauf Mídias" class="h-16 mx-auto">
+    </div>
+
+    <!-- Título -->
+    <h1 class="text-3xl md:text-5xl font-bold text-[#F5F5F5] leading-tight max-w-3xl mx-auto">
+      Aprenda, na prática, a criar sites que 
+      <span class="text-[#C9A646]">vendem e geram resultados reais.</span>
+    </h1>
+
+    <!-- Subtítulo -->
+    <p class="text-lg md:text-xl text-[#B7B7B7] max-w-2xl mx-auto">
+      Participe da <span class="text-[#C9A646] font-semibold">mentoria Black Friday</span> com desconto especial e
+      acelere sua renda como profissional digital.
+    </p>
+
+    <!-- Contador de tempo -->
+    <div class="bg-[#13291E]/80 border border-[#C9A646] rounded-2xl mt-10 p-6 inline-block animate-pulseSlow backdrop-blur-sm shadow-lg">
+      <p class="text-[#C9A646] font-semibold mb-2 uppercase tracking-wide">Promoção por tempo limitado</p>
+      <div id="countdown" class="text-3xl font-bold text-[#F5F5F5]">00:00:00</div>
+    </div>
+
+    <!-- Botão principal -->
+    <a href="#inscricao" 
+       class="mt-10 inline-block bg-[#C9A646] text-[#0A1B13] font-bold py-4 px-10 rounded-xl text-lg hover:bg-[#d8b45a] transition-all duration-300 hover:scale-105 shadow-md">
+       GARANTIR MINHA VAGA AGORA
+    </a>
+  </div>
+
+  <!-- Animações personalizadas -->
+  <style>
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeInUp {
+      animation: fadeInUp 1.2s ease-out forwards;
+    }
+
+    @keyframes pulseSlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(201, 166, 70, 0.2); }
+      50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(201, 166, 70, 0.5); }
+    }
+    .animate-pulseSlow {
+      animation: pulseSlow 2.5s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Script do contador -->
+  <script>
+    // Define o tempo final (48h)
+    const endTime = new Date(Date.now() + 48 * 60 * 60 * 1000).getTime();
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = endTime - now;
+
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      document.getElementById("countdown").innerHTML =
+        `${hours.toString().padStart(2, '0')}:${minutes
+          .toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML = "ENCERRADO";
+      }
+    }, 1000);
+  </script>
+</section>
